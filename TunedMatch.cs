@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 
 public sealed unsafe partial class MklMatch {
-  public object TestPlans(int n,int seed,bool rotate,bool integral){
+  public object TestPlans(int n,int seed,bool rotate,bool integral,bool stride=false){
     if(n<4 || n>2048 || n%4!=0 || (rotate && n<256))
       throw new ArgumentException("Expected a multiple of four, 4..2048, rotation starts at 256");
     // At least 24 MiB of matrix entries in the rotating trial.
@@ -26,14 +26,14 @@ public sealed unsafe partial class MklMatch {
       IntPtr fn=((delegate* unmanaged[Cdecl]<IntPtr,IntPtr>)get)(handle);
       if(fn==IntPtr.Zero)throw new Exception("No kernel pointer");
       double createMs=(Stopwatch.GetTimestamp()-start)*1000.0/Stopwatch.Frequency;
-      return ComparePlans(n,seed,rotate,integral,a,b,c,handle,fn,status,createMs);
+      return ComparePlans(n,seed,rotate,integral,a,b,c,handle,fn,status,createMs,stride);
     }finally{
       if(((delegate* unmanaged[Cdecl]<IntPtr,int>)destroy)(handle)!=0)
         throw new Exception("MKL JIT cleanup failed");
     }
   }
   object ComparePlans(int n,int seed,bool rotate,bool integral,double[][] a,double[][] b,double[][] c,
-                 IntPtr handle,IntPtr fn,int status,double createMs){
+                 IntPtr handle,IntPtr fn,int status,double createMs,bool stride){
     int count=a.Length;
     var truth=new double[count][];
     for(int k=0;k<count;k++){
@@ -50,6 +50,7 @@ public sealed unsafe partial class MklMatch {
       ()=>{for(int k=0;k<count;k++)Tuned8.Uniform(n,a[k],b[k],c[k]);},
       ()=>{for(int k=0;k<count;k++)Tuned8.Multiply(n,a[k],b[k],c[k]);}
     };
+    if(stride)methods[1]=()=>{for(int k=0;k<count;k++)SixRows.Multiply(n,a[k],b[k],c[k]);};
     var err=new double[5];
     for(int m=0;m<5;m++){
       foreach(var output in c)Array.Fill(output,double.NaN);
@@ -59,7 +60,7 @@ public sealed unsafe partial class MklMatch {
         for(int j=0;j<n*8;j++){
           double x=c[k][j],y=truth[k][j];
           if(!double.IsFinite(x) || (integral && x!=y) ||
-             (!integral && m>=3 && BitConverter.DoubleToInt64Bits(x)!=BitConverter.DoubleToInt64Bits(y)))throw new Exception("Wrong output");
+             (!integral && (m>=3 || (stride && m==1)) && BitConverter.DoubleToInt64Bits(x)!=BitConverter.DoubleToInt64Bits(y)))throw new Exception("Wrong output");
           e+=(x-y)*(x-y);norm+=y*y;
         }
         err[m]=Math.Max(err[m],Math.Sqrt(e/norm));
