@@ -7,7 +7,7 @@ using System.Runtime.Intrinsics.X86;
 using System.Security.Cryptography;
 using System.Text;
 
-public sealed unsafe class MklMatch {
+public sealed unsafe partial class MklMatch {
   readonly IntPtr lib,gemm,create,get,destroy,maxThreads;
   readonly string version;
   IntPtr Sym(string s)=>NativeLibrary.GetExport(lib,s);
