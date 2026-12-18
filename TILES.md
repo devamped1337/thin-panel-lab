@@ -1,5 +1,7 @@
 # How much does a second copy of the matrix buy?
 
+The [next experiment](REGISTERS.md) groups two rows together and tests how sharing an intermediate sum affects speed and accuracy.
+
 **Direct4 won all 96 timed batch rounds** on this i5-8350U. For the [paired algorithm](METHOD.md), a 16 × 16 tile made the 1,024-row calculation 2.41–2.63× as fast as the same loop without blocking. It also eliminated the extra matrix-sized buffer used by [Packed2](LAYOUT.md).
 
 ## What changes in the loop
