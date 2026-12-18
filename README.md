@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Six-row kernels and held-out Intel trials](TUNED.md)**
+
+The generated loop beat Direct8 in 84/84 cases, Intel DGEMM in 81/84 and Intel’s prepared JIT in 29/84. Intel JIT retained a median 1.038× speedup. For a compact implementation use [SixRows.cs](SixRows.cs) with [Direct8.cs](Direct8.cs). That pair beat Direct8 alone in 56/56 separate cases on the same laptop.
+
 **[Intel oneMKL comparison](MKL.md)**
 
 On one i5-8350U, Direct8 beat ordinary oneMKL DGEMM in 52 of 84 cases. Intel’s generated kernel beat Direct8 in 83 of 84 after setup, at a median 1.24× speedup. A separate experiment measures creation and disposal across batches of up to 128 panels.
