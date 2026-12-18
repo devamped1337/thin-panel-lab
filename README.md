@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 4 FP32 kernels and build guide](STAGE4.md)** · [Scores](stage4-scores.csv) · [Checked C# interface](FloatPanel.cs)
+
+On one i5-8350U the 32-column FP32 kernel beat the faster of Intel SGEMM and its prepared JIT on all 24 combined size scores, with a 6.25% median throughput gain. Across five widths the median was −0.15% against Intel and 1.92× the throughput of our previous FP64 code. A separate 14-row variant improved the narrow kernels by about 2.5% over direct. Run `node stage4-check.cjs` for the main replay.
+
 **[Stage 3 CPU tuning and local builds](STAGE3.md)** · [Held-out scores](stage3-scores.csv) · [Profile](stage3-profile.json) · [Checked C# wrapper](CpuPanel.cs)
 
 On one i5-8350U the tuner changed 32 of 120 held-out shapes. At 32 columns it beat the previous kernel on 23/24 sizes with a median 10.25% throughput gain. The large four-column choice lost 7/8. The remaining 88 shapes kept the prior code, leaving the overall median change at zero. Build a local CPU profile with `python -B stage3.py tune` after fetching Zig. Recheck the archived results with `node stage3-check.cjs`.
