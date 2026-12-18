@@ -1,5 +1,9 @@
 # Stage 8 · Six-entry groups and larger subsets
 
+**[Prior art and independent checks](STAGE8-AUDIT.md)** · [Audit code](stage8-audit.py)
+
+The grouping by equal unions appears in earlier graph coloring and coded caching work. This report evaluates a particular two-column arithmetic schedule. Priority for the full schedule is unresolved.
+
 [Construction and count](STAGE8-MATH.md) · [Exact edge code](edge_groups.py) · [General subset code](subset_groups.py) · [FP64 code](Edge8.cs) · [Tests](stage8-proof.py) · [Replay](stage8-check.py)
 
 **Decision.** Keep the existing defaults. This algorithm reduces the leading two-column product coefficient from 5/4 for the four-layout family to 7/6 using edges, and supports arbitrary matrix sides. In measurements it lost to prepared Stage 7 on every FP64 comparison. In two large Python integer cases it beat direct consistently but did not beat Stage 7 consistently.
