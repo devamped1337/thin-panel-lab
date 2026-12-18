@@ -1,0 +1,88 @@
+# Thin panel lab
+
+How much is a multiplication worth? A finite-size study of multiplying a dense square matrix by a narrow panel. AI-assisted experimental code, 18 December 2026.
+
+**Short answer.** On one Intel Core i5-8350U, paying for extra additions to save products helped with large exact integers. Direct floating-point multiplication won every AVX2 test. These are results for the implementations here. There is no claim of a new record, a speedup over BLAS, or a result for GPU inference.
+
+## What changed
+
+- Fused a two-column identity using row sums, column sums and the skew part of the matrix.
+- Combined it with two Strassen splits for eight columns. Then tested a Strassen–Winograd schedule and moved the fixed-matrix work into a reusable plan.
+- Tested the two-column identity separately with four pairs side by side using .NET AVX2 and FMA intrinsics. The AVX test uses no recursive splits.
+- Checked an extreme column-scale imbalance and a power-of-two adjustment.
+
+See [derivation, arithmetic counts and limits](METHOD.md). The starting point was [Uznański's two-column example](https://github.com/izulin/thinmatmul/blob/e922bf6c181bb0025560e58036aafc817cf1a327/main.pdf#page=5). This repository is independent of that project.
+
+## Main findings
+
+At 128 × 128 times 128 × 8 the recursive hybrid needs 77,616 products versus 131,072 direct. For another panel with the same matrix, the cached plan cuts additions from 419,840 to 235,888 relative to the original hybrid. The first call still has 169,712 setup additions. Caching also holds more data.
+
+For signed 4,096-bit entries at this size, the original hybrid took 641–663 ms versus 825–910 ms for the eight-column direct implementation, across two seeds. The cached version took 598–684 ms plus 49–52 ms for setup. It lost to the original hybrid on one seed and won on the other. Fewer additions alone did not consistently help.
+
+For Float64, even with setup excluded, the paired AVX kernel took 1.66–5.47 times as long as direct. The extra arithmetic, transposed reads and output updates are plausible costs. These runs do not separate them. The CPU was not isolated and timings vary, so compare methods within a row.
+
+## Reproduce
+
+Run from this directory. No dependencies beyond Node.js (tested on v24.24.0) for JavaScript and x64 PowerShell 7 with .NET AVX2 and FMA support for the CPU test (tested on PowerShell 7.7 and .NET 11). Use a fresh shell for Add-Type. Save new measurements in a separate copy to keep the original JSON.
+
+```powershell
+node bench.cjs
+node summary.cjs
+# Optional full retest in a copy. The next two commands replace measured data.
+node bench.cjs --full > node-results.json
+pwsh -NoProfile -File ./run-avx.ps1
+node summary.cjs
+```
+
+The short check runs 7,056 original basis cases plus 48 random BigInt cases, 7,168 cached-plan basis cases and 285 further exact comparisons. Each timed method is also checked before sampling. The AVX harness checks small integer-valued doubles exactly and then tests relative error on random doubles. Its unsafe intrinsics are restricted to the even dimensions checked in the program. The JavaScript routines assume input lengths, layout and shapes as in the harness. Use even n divisible by k, with k a power of two from 2 through n, for the recursive tests.
+
+## Laptop measurements
+
+Each row uses one square matrix of side n and eight right-hand columns. All numbers are median milliseconds per panel, except for the last AVX column. These CPU measurements are distinct from the [initial hosted V8 trials](hosted-results.json).
+
+### Node.js
+
+Bits = 0 means Float64, otherwise signed BigInt with the listed magnitude width. The direct methods use eight columns together (fused) or four two-column passes (direct2). Split and previous use Strassen with direct and paired leaves respectively. Win uses Strassen–Winograd with uncached paired leaves. Setup and apply time the reusable plan separately. Panel inputs are column-major. The seven methods rotate order across seven rounds, alternating direction. Each sample averages repeated calls after batch calibration. Setup and temporary allocation are included for the one-shot methods. Input generation and reference checks are excluded.
+
+| Node n | bits | seed | fused | direct2 | split | previous | win | setup | apply |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 128 | 0 | 31415 | 3.070 | 3.051 | 3.082 | 4.060 | 5.284 | 3.657 | 4.659 |
+| 128 | 0 | 57641 | 2.816 | 3.718 | 2.988 | 5.425 | 9.214 | 5.172 | 4.554 |
+| 256 | 0 | 31415 | 8.106 | 13.345 | 12.325 | 16.846 | 26.232 | 12.535 | 9.752 |
+| 256 | 0 | 57641 | 8.219 | 8.399 | 9.111 | 16.111 | 25.813 | 16.951 | 9.572 |
+| 512 | 0 | 31415 | 38.804 | 46.607 | 53.339 | 81.325 | 88.525 | 61.932 | 46.122 |
+| 512 | 0 | 57641 | 46.675 | 44.194 | 56.700 | 88.864 | 116.312 | 67.747 | 63.479 |
+| 64 | 1024 | 31415 | 23.422 | 17.966 | 18.262 | 23.564 | 23.474 | 4.014 | 19.872 |
+| 64 | 1024 | 57641 | 17.016 | 22.709 | 18.263 | 27.809 | 25.892 | 4.284 | 16.343 |
+| 64 | 2048 | 31415 | 73.105 | 66.006 | 62.550 | 72.342 | 65.003 | 7.572 | 64.655 |
+| 64 | 2048 | 57641 | 71.658 | 62.166 | 51.468 | 56.734 | 57.112 | 5.846 | 60.716 |
+| 64 | 4096 | 31415 | 225.297 | 215.069 | 178.275 | 161.085 | 190.187 | 13.083 | 166.817 |
+| 64 | 4096 | 57641 | 229.691 | 239.485 | 172.205 | 178.012 | 160.920 | 11.123 | 171.322 |
+| 64 | 8192 | 31415 | 662.267 | 633.655 | 513.717 | 431.627 | 480.441 | 17.022 | 440.393 |
+| 64 | 8192 | 57641 | 645.252 | 712.777 | 599.162 | 550.536 | 491.861 | 23.829 | 510.216 |
+| 128 | 4096 | 31415 | 910.211 | 916.776 | 764.917 | 662.721 | 719.088 | 51.789 | 683.806 |
+| 128 | 4096 | 57641 | 825.039 | 861.795 | 715.631 | 641.399 | 645.011 | 49.484 | 598.030 |
+
+### AVX2
+
+Right-hand inputs are already row-major. Both methods reuse the same preallocated output buffer. Direct uses FMA and two partial sums. Apply includes the buffer reset and uses precomputed sums and differences. Setup+apply is timed as one invocation. The ratio is cached paired time divided by direct time. Each method ran 12 rounds in rotating order.
+
+| AVX n | seed | direct | setup | apply | setup+apply | apply/direct |
+| --- | --- | --- | --- | --- | --- | --- |
+| 64 | 31415 | 0.00641 | 0.02618 | 0.01545 | 0.04533 | 2.41 |
+| 64 | 57641 | 0.00558 | 0.02633 | 0.01574 | 0.03955 | 2.82 |
+| 128 | 31415 | 0.02440 | 0.09017 | 0.04053 | 0.12364 | 1.66 |
+| 128 | 57641 | 0.01890 | 0.09775 | 0.04398 | 0.13437 | 2.33 |
+| 256 | 31415 | 0.11475 | 0.42763 | 0.34289 | 0.72452 | 2.99 |
+| 256 | 57641 | 0.06316 | 0.33839 | 0.17507 | 0.45074 | 2.77 |
+| 512 | 31415 | 0.25293 | 1.00178 | 0.92509 | 1.84285 | 3.66 |
+| 512 | 57641 | 0.31592 | 1.46501 | 1.05297 | 2.66234 | 3.33 |
+| 1024 | 31415 | 1.88165 | 10.53485 | 9.99235 | 23.53545 | 5.31 |
+| 1024 | 57641 | 1.58896 | 10.35520 | 8.69175 | 21.19320 | 5.47 |
+
+## Data and checks
+
+- [JavaScript kernels](kernels.cjs), [plans](plans.cjs), [tests and timer](bench.cjs), [raw Node samples](node-results.json).
+- [AVX kernel](PanelAVX.cs), [PowerShell runner](run-avx.ps1), [raw AVX samples](avx-results.json).
+- [Summary checker](summary.cjs) recomputes medians, validates counts and prints tables. Raw samples use milliseconds per call. The hosted file covers the earlier two- and eight-column V8 baseline. Its kernels use Date.now(), with eight wide rounds and twelve two-column rounds. For the hosted cases call bench(n,bits,seed,12) or wide(n,8,bits,seed,8) from kernels.cjs.
+- [Strassen–Winograd scheduling](https://arxiv.org/abs/0707.2347) and [Hopcroft–Kerr](https://doi.org/10.1137/0120004) provide context for the counts.
