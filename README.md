@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 7 · Combining correction products](STAGE7.md)** · [Restricted bound](STAGE7-BOUND.md) · [Exact implementation](aligned_four.py) · [Replay](stage7-check.py)
+
+At side 1024 a block-local digit swap cuts correction products from 98,304 to 65,024. The new count is tight for merging identical correction addresses with the same four masks. Results on one i5-8350U favour direct FP64 kernels. At 256 rows with 4096-bit Python integers, Stage 7 won 7 of 8 full timings against the older pair method, with a 2.7% median throughput gain over two seeds.
+
 **[Stage 6 · Tiled four-layout multiplication](STAGE6.md)** · [FP64 code](Four6.cs) · [Exact arithmetic](tiled_four.py) · [Replay](stage6-check.py)
 
 Against Stage 5 on one i5-8350U, median prepared FP64 throughput improved 2.27× for two columns and 2.24× for eight. Rebuilding and applying improved 5.45× and 5.09×. Direct kernels still won all 28 final comparisons. The four-layout path remains experimental.
