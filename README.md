@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Native AVX2 kernel vs Intel’s prepared JIT](NATIVE.md)**
+
+For an eight-column double-precision product on one Core i5-8350U, the native U4 loop won 53/56 paired cases at a median 1.0254× speedup over the single-threaded Intel oneMKL JIT. Identical code on both sides split 28–28. [Check all 26,880 timings](native-check.cjs) with `node native-check.cjs`. The Windows build, correctness tests, earlier noisier trials and three losses are in the report.
+
 **[Six-row kernels and held-out Intel trials](TUNED.md)**
 
 The generated loop beat Direct8 in 84/84 cases, Intel DGEMM in 81/84 and Intel’s prepared JIT in 29/84. Intel JIT retained a median 1.038× speedup. For a compact implementation use [SixRows.cs](SixRows.cs) with [Direct8.cs](Direct8.cs). That pair beat Direct8 alone in 56/56 separate cases on the same laptop.
