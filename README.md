@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 3 CPU tuning and local builds](STAGE3.md)** · [Held-out scores](stage3-scores.csv) · [Profile](stage3-profile.json) · [Checked C# wrapper](CpuPanel.cs)
+
+On one i5-8350U the tuner changed 32 of 120 held-out shapes. At 32 columns it beat the previous kernel on 23/24 sizes with a median 10.25% throughput gain. The large four-column choice lost 7/8. The remaining 88 shapes kept the prior code, leaving the overall median change at zero. Build a local CPU profile with `python -B stage3.py tune` after fetching Zig. Recheck the archived results with `node stage3-check.cjs`.
+
 **[Stage 2 on four panel widths](STAGE2.md)** · [Chart](stage2-grid.svg) · [All scores](stage2-scores.csv) · [Checked C# interface](NativePanel.cs)
 
 On one i5-8350U the 16-column kernel won 200/200 fixed-input dimension scores against Intel’s single-threaded oneMKL JIT at a median 15.04% throughput gain. It won both layouts at 193 sizes. At 32 columns it won 195/200 at 7.91%. Four and twelve columns showed smaller gains. The report includes rotating inputs, identical-code controls, all losses and instructions to reproduce the runs.
