@@ -1,5 +1,8 @@
 # Thin panel lab
 
+**Follow-up · [AVX2 layout and stride study](LAYOUT.md)** — A four-row direct kernel improved on the original in 27 of 28 cases. Packing opposite entries sped up the paired algorithm, but direct still won. The tables below preserve the original experiment.
+
+
 How much is a multiplication worth? A finite-size study of multiplying a dense square matrix by a narrow panel. AI-assisted experimental code, 18 December 2026.
 
 **Short answer.** On one Intel Core i5-8350U, paying for extra additions to save products helped with large exact integers. Direct floating-point multiplication won every AVX2 test. These are results for the implementations here. There is no claim of a new record, a speedup over BLAS, or a result for GPU inference.
