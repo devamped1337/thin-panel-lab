@@ -7,7 +7,7 @@ using V=System.Runtime.Intrinsics.Vector256<double>;
 
 // Rows of the right-hand side store x0..x3 then y0..y3.
 // Four independent two-column transformations run in parallel.
-public sealed unsafe class LayoutStudy {
+public sealed unsafe partial class LayoutStudy {
   double[] A,B,C,R,L,D;
   int N;
   [MethodImpl(MethodImplOptions.AggressiveOptimization)]
