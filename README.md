@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 5 · Four layouts for two columns](STAGE5.md)** · [Exact reference](four_layouts.py) · [Coefficient checks](stage5-proof.py) · [Replay benchmarks](stage5-check.py)
+
+At side 1024 the four-layout formula saves 32.8125% of direct scalar products. Extra additions and layout traffic cost more than the savings on this laptop. Prepared FP64 lost all 28 size/width/seed comparisons against direct. With 4096-bit integers at side 256, the full calculation beat direct in six of six rounds but the older pair formula had the best median time. The direct FP32 and FP64 defaults are unchanged.
+
 **[Stage 4 FP32 kernels and build guide](STAGE4.md)** · [Scores](stage4-scores.csv) · [Checked C# interface](FloatPanel.cs)
 
 On one i5-8350U the 32-column FP32 kernel beat the faster of Intel SGEMM and its prepared JIT on all 24 combined size scores, with a 6.25% median throughput gain. Across five widths the median was −0.15% against Intel and 1.92× the throughput of our previous FP64 code. A separate 14-row variant improved the narrow kernels by about 2.5% over direct. Run `node stage4-check.cjs` for the main replay.
