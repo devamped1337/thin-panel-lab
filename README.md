@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Intel oneMKL comparison](MKL.md)**
+
+On one i5-8350U, Direct8 beat ordinary oneMKL DGEMM in 52 of 84 cases. Intel’s generated kernel beat Direct8 in 83 of 84 after setup, at a median 1.24× speedup. A separate experiment measures creation and disposal across batches of up to 128 panels.
+
 **[Native OpenBLAS comparison](BLAS.md)**
 
 On one i5-8350U, Direct8 beat two single-threaded OpenBLAS builds in all 144 cases where each call processed eight columns. The median speedup against the faster build was 1.85×. Combining eight panels into a single 64-column product changed the result. OpenBLAS won 22 of 32 cases even with both copies timed.
