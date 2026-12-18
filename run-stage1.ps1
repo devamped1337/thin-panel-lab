@@ -1,5 +1,7 @@
 param([ValidateRange(1,2)][int]$Pass=1,[string]$Prefix='stage1-local')
 $ErrorActionPreference='Stop'
+$cpu=[Microsoft.Win32.Registry]::GetValue('HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\CentralProcessor\0','ProcessorNameString','unknown').Trim()
+Write-Host $cpu
 foreach($half in 1,2){
   if(Test-Path -LiteralPath "$Prefix-$Pass-$half.json"){throw 'Choose a new prefix'}
 }
@@ -30,7 +32,7 @@ try {
       half=$half
       runtime=[Runtime.InteropServices.RuntimeInformation]::FrameworkDescription
       powershell=$PSVersionTable.PSVersion.ToString()
-      cpu=(Get-ItemProperty -LiteralPath 'HKLM:\HARDWARE\DESCRIPTION\System\CentralProcessor\0').ProcessorNameString.Trim()
+      cpu=$cpu
       library=$bench.Info()
       frequency=[Diagnostics.Stopwatch]::Frequency
       dllSha256=(Get-FileHash -LiteralPath $dll).Hash
