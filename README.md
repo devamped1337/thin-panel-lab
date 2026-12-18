@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 8 · Six-entry groups and larger subsets](STAGE8.md)** · [Mathematical argument](STAGE8-MATH.md) · [Exact edge code](edge_groups.py) · [Larger subsets](subset_groups.py) · [Replay](stage8-check.py)
+
+Grouping disjoint edge labels lowers the leading two-column product coefficient from 5/4 to 7/6. At side 2016 the schedule uses 5,078,640 bilinear products. Prepared FP64 lost all 32 comparisons against Stage 7. The large integer repeats beat direct but did not establish a gain over Stage 7. The fast direct defaults remain unchanged.
+
 **[Stage 7 · Combining correction products](STAGE7.md)** · [Restricted bound](STAGE7-BOUND.md) · [Exact implementation](aligned_four.py) · [Replay](stage7-check.py)
 
 At side 1024 a block-local digit swap cuts correction products from 98,304 to 65,024. The new count is tight for merging identical correction addresses with the same four masks. Results on one i5-8350U favour direct FP64 kernels. At 256 rows with 4096-bit Python integers, Stage 7 won 7 of 8 full timings against the older pair method, with a 2.7% median throughput gain over two seeds.
