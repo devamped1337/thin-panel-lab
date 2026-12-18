@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 2 on four panel widths](STAGE2.md)** · [Chart](stage2-grid.svg) · [All scores](stage2-scores.csv) · [Checked C# interface](NativePanel.cs)
+
+On one i5-8350U the 16-column kernel won 200/200 fixed-input dimension scores against Intel’s single-threaded oneMKL JIT at a median 15.04% throughput gain. It won both layouts at 193 sizes. At 32 columns it won 195/200 at 7.91%. Four and twelve columns showed smaller gains. The report includes rotating inputs, identical-code controls, all losses and instructions to reproduce the runs.
+
 **[Stage 1 on 200 unseen dimensions](STAGE1.md)** · [All scores](stage1-scores.csv) · [Test plan](STAGE1-PLAN.md)
 
 On one i5-8350U the six-row U4 design beat Intel’s prepared oneMKL JIT at 179/200 new sizes, with a median 1.0276× speedup across two layouts. It won both layouts at 142 sizes. The separate rotating trial gave 32/36. All runs used one thread, FP64 and eight columns. Run `node stage1-check.cjs` to recompute the results.
