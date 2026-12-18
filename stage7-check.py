@@ -96,7 +96,18 @@ if __name__=="__main__":
     p.add_argument("--repeat",type=Path,default=Path("stage7-repeat.json"))
     args = p.parse_args()
     sizes()
-    exact(json.loads(args.integer.read_text()))
+    first = json.loads(args.integer.read_text())
+    exact(first)
     print("New seeds, changed order")
-    exact(json.loads(args.repeat.read_text()),True)
+    repeat = json.loads(args.repeat.read_text())
+    exact(repeat,True)
+    print("Pooled full timings across both seeds")
+    for case in repeat["results"]:
+        key = case["n"],case["bits"]
+        trials = [t for r in first["results"]+repeat["results"]
+                  if (r["n"],r["bits"])==key for t in r["rounds"]]
+        check(len(trials)==8,"pooled coverage")
+        for method in ("direct","pair","stage6"):
+            ratios = [sum(t[method])/sum(t["stage7"]) for t in trials]
+            print(key,method,f"{median(ratios):.5f}x",sum(z>1 for z in ratios),"/8")
     fp(json.loads(args.fp.read_text()),133700,(2,8))
