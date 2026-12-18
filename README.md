@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 1 on 200 unseen dimensions](STAGE1.md)** · [All scores](stage1-scores.csv) · [Test plan](STAGE1-PLAN.md)
+
+On one i5-8350U the six-row U4 design beat Intel’s prepared oneMKL JIT at 179/200 new sizes, with a median 1.0276× speedup across two layouts. It won both layouts at 142 sizes. The separate rotating trial gave 32/36. All runs used one thread, FP64 and eight columns. Run `node stage1-check.cjs` to recompute the results.
+
 **[Native AVX2 kernel vs Intel’s prepared JIT](NATIVE.md)**
 
 For an eight-column double-precision product on one Core i5-8350U, the native U4 loop won 53/56 paired cases at a median 1.0254× speedup over the single-threaded Intel oneMKL JIT. Identical code on both sides split 28–28. [Check all 26,880 timings](native-check.cjs) with `node native-check.cjs`. The Windows build, correctness tests, earlier noisier trials and three losses are in the report.
