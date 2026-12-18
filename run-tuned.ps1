@@ -1,6 +1,7 @@
-param([switch]$Train,[string]$OutFile='tuned-local.json',[int]$StartSeed=11351)
+param([switch]$Train,[switch]$Stride,[string]$OutFile='tuned-local.json',[int]$StartSeed=11351)
 $ErrorActionPreference='Stop'
 if(Test-Path -LiteralPath $OutFile){throw 'Choose an unused output filename.'}
+if($Train -and $Stride){throw 'Choose either training or stride validation.'}
 $source=Join-Path ([IO.Path]::GetTempPath()) ("thin8-"+[guid]::NewGuid().ToString('N')+'.cs')
 $generator=Join-Path $PSScriptRoot 'generate8.py'
 try {
@@ -9,7 +10,7 @@ try {
     $names=@('Direct8.cs','Tune8.cs')
   }else{
     python $generator --control | Set-Content -LiteralPath $source -Encoding utf8NoBOM
-    $names=@('Direct8.cs','MklMatch.cs','TunedMatch.cs')
+    $names=@('Direct8.cs','MklMatch.cs','TunedMatch.cs','SixRows.cs')
   }
   if($LASTEXITCODE -ne 0){throw 'Generation failed'}
   $files=foreach($name in $names){Join-Path $PSScriptRoot $name}
@@ -42,11 +43,11 @@ $checks=@(4,12,68,128,260,512,1000,1024,1536,504,256,64)
 $modes=@($false,$true)
 $rows=foreach($seed in $StartSeed,($StartSeed+101)){
   if($seed -ne $StartSeed){[array]::Reverse($sizes);[array]::Reverse($modes)}
-  foreach($n in $checks){[void]$bench.TestPlans($n,$seed,$false,$true)}
+  foreach($n in $checks){[void]$bench.TestPlans($n,$seed,$false,$true,$Stride.IsPresent)}
   foreach($rotate in $modes){
     foreach($n in $sizes){
       if($rotate -and $n -lt 256){continue}
-      $row=$bench.TestPlans($n,$seed,$rotate,$false)
+      $row=$bench.TestPlans($n,$seed,$rotate,$false,$Stride.IsPresent)
       Write-Host $n $seed $rotate (($row.med | ForEach-Object {$_.ToString('0.0000')}) -join ' ')
       $row
     }
@@ -56,7 +57,7 @@ $rows=foreach($seed in $StartSeed,($StartSeed+101)){
   runtime=[System.Runtime.InteropServices.RuntimeInformation]::FrameworkDescription
   powershell=$PSVersionTable.PSVersion.ToString()
   library=$bench.Info()
-  methods=@('direct8','dgemm','intelJit','uniform','tuned')
+  methods=if($Stride){@('direct8','sixRows','intelJit','uniform','tuned')}else{@('direct8','dgemm','intelJit','uniform','tuned')}
   unit='ms per product'
   plans=(Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'plans8.json') | ConvertFrom-Json -AsHashtable)
   checks=$checks
