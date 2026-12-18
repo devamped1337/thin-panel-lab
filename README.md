@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 6 · Tiled four-layout multiplication](STAGE6.md)** · [FP64 code](Four6.cs) · [Exact arithmetic](tiled_four.py) · [Replay](stage6-check.py)
+
+Against Stage 5 on one i5-8350U, median prepared FP64 throughput improved 2.27× for two columns and 2.24× for eight. Rebuilding and applying improved 5.45× and 5.09×. Direct kernels still won all 28 final comparisons. The four-layout path remains experimental.
+
 **[Stage 5 · Four layouts for two columns](STAGE5.md)** · [Exact reference](four_layouts.py) · [Coefficient checks](stage5-proof.py) · [Replay benchmarks](stage5-check.py)
 
 At side 1024 the four-layout formula saves 32.8125% of direct scalar products. Extra additions and layout traffic cost more than the savings on this laptop. Prepared FP64 lost all 28 size/width/seed comparisons against direct. With 4096-bit integers at side 256, the full calculation beat direct in six of six rounds but the older pair formula had the best median time. The direct FP32 and FP64 defaults are unchanged.
