@@ -1,0 +1,380 @@
+{
+  "4": {
+    "intel": {
+      "count": 24,
+      "wins": 4,
+      "ties": 0,
+      "losses": 20,
+      "median": 0.9878854429524728
+    },
+    "jit": {
+      "count": 24,
+      "wins": 4,
+      "ties": 0,
+      "losses": 20,
+      "median": 0.9878854429524728
+    },
+    "sgemm": {
+      "count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0,
+      "median": 1.7094190917576557
+    },
+    "direct": {
+      "count": 24,
+      "wins": 7,
+      "ties": 16,
+      "losses": 1,
+      "median": 1.0
+    },
+    "fp64": {
+      "count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0,
+      "median": 1.1957841908351206
+    },
+    "directVsIntel": {
+      "count": 24,
+      "wins": 4,
+      "ties": 0,
+      "losses": 20,
+      "median": 0.9777772463585657
+    },
+    "test_intel": {
+      "count": 24,
+      "wins": 5,
+      "ties": 0,
+      "losses": 19,
+      "median": 0.9875249337274599
+    },
+    "repeat_intel": {
+      "count": 24,
+      "wins": 6,
+      "ties": 0,
+      "losses": 18,
+      "median": 0.9913128381669044
+    },
+    "changed": {
+      "count": 8,
+      "wins": 7,
+      "ties": 0,
+      "losses": 1,
+      "median": 1.023710355602962
+    },
+    "bothRuns": 1,
+    "nullMedianGap": 0.012585246342800671
+  },
+  "8": {
+    "intel": {
+      "count": 24,
+      "wins": 3,
+      "ties": 0,
+      "losses": 21,
+      "median": 0.9838457086699944
+    },
+    "jit": {
+      "count": 24,
+      "wins": 3,
+      "ties": 0,
+      "losses": 21,
+      "median": 0.9838457086699944
+    },
+    "sgemm": {
+      "count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0,
+      "median": 1.6097553857164344
+    },
+    "direct": {
+      "count": 24,
+      "wins": 0,
+      "ties": 24,
+      "losses": 0,
+      "median": 1.0
+    },
+    "fp64": {
+      "count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0,
+      "median": 1.7572836000533005
+    },
+    "directVsIntel": {
+      "count": 24,
+      "wins": 4,
+      "ties": 0,
+      "losses": 20,
+      "median": 0.9683029085921422
+    },
+    "test_intel": {
+      "count": 24,
+      "wins": 1,
+      "ties": 0,
+      "losses": 23,
+      "median": 0.9794856659481475
+    },
+    "repeat_intel": {
+      "count": 24,
+      "wins": 4,
+      "ties": 0,
+      "losses": 20,
+      "median": 0.9865424233882863
+    },
+    "changed": null,
+    "bothRuns": 0,
+    "nullMedianGap": 0.015970392561068802
+  },
+  "12": {
+    "intel": {
+      "count": 24,
+      "wins": 13,
+      "ties": 0,
+      "losses": 11,
+      "median": 1.0042345616446016
+    },
+    "jit": {
+      "count": 24,
+      "wins": 13,
+      "ties": 0,
+      "losses": 11,
+      "median": 1.0042345616446016
+    },
+    "sgemm": {
+      "count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0,
+      "median": 1.2183454179574489
+    },
+    "direct": {
+      "count": 24,
+      "wins": 0,
+      "ties": 24,
+      "losses": 0,
+      "median": 1.0
+    },
+    "fp64": {
+      "count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0,
+      "median": 1.7477641209419086
+    },
+    "directVsIntel": {
+      "count": 24,
+      "wins": 8,
+      "ties": 0,
+      "losses": 16,
+      "median": 0.986625711652609
+    },
+    "test_intel": {
+      "count": 24,
+      "wins": 11,
+      "ties": 0,
+      "losses": 13,
+      "median": 0.9988797202619687
+    },
+    "repeat_intel": {
+      "count": 24,
+      "wins": 14,
+      "ties": 0,
+      "losses": 10,
+      "median": 1.001666594561895
+    },
+    "changed": null,
+    "bothRuns": 8,
+    "nullMedianGap": 0.017682003824681436
+  },
+  "16": {
+    "intel": {
+      "count": 24,
+      "wins": 13,
+      "ties": 0,
+      "losses": 11,
+      "median": 1.001546295175809
+    },
+    "jit": {
+      "count": 24,
+      "wins": 13,
+      "ties": 0,
+      "losses": 11,
+      "median": 1.001546295175809
+    },
+    "sgemm": {
+      "count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0,
+      "median": 1.2335850954322256
+    },
+    "direct": {
+      "count": 24,
+      "wins": 0,
+      "ties": 24,
+      "losses": 0,
+      "median": 1.0
+    },
+    "fp64": {
+      "count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0,
+      "median": 2.174572011707223
+    },
+    "directVsIntel": {
+      "count": 24,
+      "wins": 7,
+      "ties": 0,
+      "losses": 17,
+      "median": 0.984241695416185
+    },
+    "test_intel": {
+      "count": 24,
+      "wins": 10,
+      "ties": 0,
+      "losses": 14,
+      "median": 0.9963383667096996
+    },
+    "repeat_intel": {
+      "count": 24,
+      "wins": 14,
+      "ties": 0,
+      "losses": 10,
+      "median": 1.0025117670948194
+    },
+    "changed": null,
+    "bothRuns": 6,
+    "nullMedianGap": 0.014932905715041134
+  },
+  "32": {
+    "intel": {
+      "count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0,
+      "median": 1.0625375244167867
+    },
+    "jit": {
+      "count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0,
+      "median": 1.0659511869323974
+    },
+    "sgemm": {
+      "count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0,
+      "median": 1.3191942096444795
+    },
+    "direct": {
+      "count": 24,
+      "wins": 0,
+      "ties": 24,
+      "losses": 0,
+      "median": 1.0
+    },
+    "fp64": {
+      "count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0,
+      "median": 2.209138464339877
+    },
+    "directVsIntel": {
+      "count": 24,
+      "wins": 23,
+      "ties": 0,
+      "losses": 1,
+      "median": 1.0527394652893478
+    },
+    "test_intel": {
+      "count": 24,
+      "wins": 24,
+      "ties": 0,
+      "losses": 0,
+      "median": 1.0778941644492452
+    },
+    "repeat_intel": {
+      "count": 24,
+      "wins": 23,
+      "ties": 0,
+      "losses": 1,
+      "median": 1.0435793149137582
+    },
+    "changed": null,
+    "bothRuns": 23,
+    "nullMedianGap": 0.01546152108536436
+  },
+  "all": {
+    "intel": {
+      "count": 120,
+      "wins": 57,
+      "ties": 0,
+      "losses": 63,
+      "median": 0.9985454635245723
+    },
+    "jit": {
+      "count": 120,
+      "wins": 57,
+      "ties": 0,
+      "losses": 63,
+      "median": 0.9985454635245723
+    },
+    "sgemm": {
+      "count": 120,
+      "wins": 120,
+      "ties": 0,
+      "losses": 0,
+      "median": 1.3802049342882197
+    },
+    "direct": {
+      "count": 120,
+      "wins": 7,
+      "ties": 112,
+      "losses": 1,
+      "median": 1.0
+    },
+    "fp64": {
+      "count": 120,
+      "wins": 120,
+      "ties": 0,
+      "losses": 0,
+      "median": 1.9211990949879325
+    },
+    "directVsIntel": {
+      "count": 120,
+      "wins": 46,
+      "ties": 0,
+      "losses": 74,
+      "median": 0.9884124093881873
+    },
+    "test_intel": {
+      "count": 120,
+      "wins": 51,
+      "ties": 0,
+      "losses": 69,
+      "median": 0.9955148174164101
+    },
+    "repeat_intel": {
+      "count": 120,
+      "wins": 61,
+      "ties": 0,
+      "losses": 59,
+      "median": 1.0005279561069256
+    },
+    "changed": {
+      "count": 8,
+      "wins": 7,
+      "ties": 0,
+      "losses": 1,
+      "median": 1.023710355602962
+    },
+    "bothRuns": 38,
+    "nullMedianGap": 0.014935726288032969
+  }
+}
