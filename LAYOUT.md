@@ -1,5 +1,7 @@
 # Row spacing and reuse in eight-column multiplication
 
+The [follow-up experiment](TILES.md) tests 13 row spacings, removes the extra packed matrix and measures setup across 1, 8 and 32 panels.
+
 **The four-row direct kernel won 27 of 28 comparisons against the original direct kernel.** The median within-row speedup was 1.29×. Rearranging the paired kernel helped in every comparison with its predecessor, yet even the faster packed variant lost to the faster direct variant in all 28 cases.
 
 The experiment uses a single Intel Core i5-8350U with .NET 11, AVX2, FMA and Float64. Each case multiplies an n × n dense matrix by an n × 8 panel. The 28 rows come from seven sizes, two seeds and two passes on the same CPU. They are repeated observations, not independent machines. Timings exclude preparation unless explicitly labelled. Both algorithms already have the right panel in the required eight-wide layout.
