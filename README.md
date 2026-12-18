@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Native OpenBLAS comparison](BLAS.md)**
+
+On one i5-8350U, Direct8 beat two single-threaded OpenBLAS builds in all 144 cases where each call processed eight columns. The median speedup against the faster build was 1.85×. Combining eight panels into a single 64-column product changed the result. OpenBLAS won 22 of 32 cases even with both copies timed.
+
 **[Standalone eight-column kernel](Direct8.cs) · [Example and benchmark results](SPLIT.md)**
 
 The unrolled direct loop beat Direct4 in 88 of 90 cases on one i5-8350U, with a median speedup of 1.31×. With eight panels available together, a cached seven-product split tied the unrolled loop on wins. Including matrix preparation reduced its wins to 3 of 30.
