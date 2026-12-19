@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 16 · Wider digits and compact limb products](STAGE16.md)** · [Selector](select16.py) · [Native code](exact16.c) · [Tests](stage16-test.py)
+
+The new opt-in path won all 12 full-width three-call batches versus both earlier selectors and 29 of 36 overall versus Stage 15. It won all eight warm 4,096-bit mixed calls against four-process FLINT. Communication costs matter, and an isolated 10-second pilot startup delay remains unexplained.
+
 **[Stage 15 · Width-aware exact integer plans](STAGE15.md)** · [Selector](select15.py) · [Native kernel](exact15.c) · [Checks](stage15-test.py)
 
 The opt-in adaptive plan won 16/16 mixed or intermediate three-call batches against Stage 13 and lost 4/4 full-width batches. Against four-process FLINT on warm mixed calls it won 8/8 at 1,024 bits and split 4/8 at 4,096 bits. Keep the existing path for known full-width inputs.
