@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 18 · Intermediate widths and three-way splitting](STAGE18.md)** · [Selector](select18.py) · [Native code](exact18.c) · [Tests](stage18-test.py)
+
+The new compact routes won 28 of 36 matched batches against Stage 17 and 33 against native FLINT on six changed shapes. Dense Toom-3 stays experimental after uneven repeat timings and a loss at side 320. Earlier selectors are unchanged.
+
 **[Stage 17 · Mixed-width products and native FLINT](STAGE17.md)** · [Selector](select17.py) · [Native code](exact17.c) · [Benchmark](stage17-bench.py)
 
 The opt-in split loop won all 12 mixed/mixed batches against Stage 16 and eight of 12 against four in-process FLINT row blocks. Large dense inputs keep the previous calculation after a measured regression. The report includes the losses and fresh retest.
