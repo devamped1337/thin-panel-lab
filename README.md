@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 17 · Mixed-width products and native FLINT](STAGE17.md)** · [Selector](select17.py) · [Native code](exact17.c) · [Benchmark](stage17-bench.py)
+
+The opt-in split loop won all 12 mixed/mixed batches against Stage 16 and eight of 12 against four in-process FLINT row blocks. Large dense inputs keep the previous calculation after a measured regression. The report includes the losses and fresh retest.
+
 **[Stage 16 · Wider digits and compact limb products](STAGE16.md)** · [Selector](select16.py) · [Native code](exact16.c) · [Tests](stage16-test.py)
 
 The new opt-in path won all 12 full-width three-call batches versus both earlier selectors and 29 of 36 overall versus Stage 15. It won all eight warm 4,096-bit mixed calls against four-process FLINT. Communication costs matter, and an isolated 10-second pilot startup delay remains unexplained.
