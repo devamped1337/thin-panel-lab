@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 15 · Width-aware exact integer plans](STAGE15.md)** · [Selector](select15.py) · [Native kernel](exact15.c) · [Checks](stage15-test.py)
+
+The opt-in adaptive plan won 16/16 mixed or intermediate three-call batches against Stage 13 and lost 4/4 full-width batches. Against four-process FLINT on warm mixed calls it won 8/8 at 1,024 bits and split 4/8 at 4,096 bits. Keep the existing path for known full-width inputs.
+
 **[Stage 14 · Adversarial review and corrections](STAGE14.md)** · [Offline replay](stage14-replay.py) · [Bounds and exactness](stage14-check.py) · [Parallel controls](stage14-race.py)
 
 On two full-width workloads, the warm one-split plan beat explicitly row-parallel FLINT in 16/16 trials. With the same side and maximum width but mostly 32-bit entries it lost 16/16. The frozen selector cannot distinguish those inputs. Defaults remain unchanged.
