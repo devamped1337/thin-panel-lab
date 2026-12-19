@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 12 · Compact plans and matched GMP comparisons](STAGE12.md)** · [Native code](exact12.c) · [Wrapper](exact12.py) · [Audit](stage12-audit.py)
+
+A compact one-split plan retains one third of the previous matrix digit storage. Reused plans beat the tested GMP loop in 36/36 matched follow-up calls. A separate four-worker audit at side 256 and 4,096 bits found setup frequently reversed the result. The new paths remain opt-in.
+
 **[Stage 11 · Exact integers via digit slices](STAGE11.md)** · [Native routines](exact11.c) · [Python plans](exact11.py) · [Reuse checks](stage11-repeat.py)
 
 On this Windows x64 host, sequential oneMKL with balanced digits and one Karatsuba split beat a direct OpenSSL BIGNUM loop in 11 of 12 follow-up comparisons with prepared matrices. Median speedups ranged from 2.20× to 3.42× across the three cases. This separate integer path uses more memory. Existing defaults are unchanged.
