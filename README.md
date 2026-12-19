@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 13 · Faster setup, FLINT and automatic selection](STAGE13.md)** · [Selector](select13.py) · [Adapter](exact13.c) · [FLINT audit](stage13-audit.py)
+
+On the tested Windows CPython 3.12 system, direct digit conversion reduced median setup time by about 83% across the holdout cases. With FLINT's operands already converted, the one-split plan won 15 of 16 paired tests. Cold startup and small inputs can erase the advantage. All new paths are opt-in.
+
 **[Stage 12 · Compact plans and matched GMP comparisons](STAGE12.md)** · [Native code](exact12.c) · [Wrapper](exact12.py) · [Audit](stage12-audit.py)
 
 A compact one-split plan retains one third of the previous matrix digit storage. Reused plans beat the tested GMP loop in 36/36 matched follow-up calls. A separate four-worker audit at side 256 and 4,096 bits found setup frequently reversed the result. The new paths remain opt-in.
