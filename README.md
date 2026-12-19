@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 11 · Exact integers via digit slices](STAGE11.md)** · [Native routines](exact11.c) · [Python plans](exact11.py) · [Reuse checks](stage11-repeat.py)
+
+On this Windows x64 host, sequential oneMKL with balanced digits and one Karatsuba split beat a direct OpenSSL BIGNUM loop in 11 of 12 follow-up comparisons with prepared matrices. Median speedups ranged from 2.20× to 3.42× across the three cases. This separate integer path uses more memory. Existing defaults are unchanged.
+
 **[Stage 10 · Native exact integer multiplication](STAGE10.md)** · [C kernels](exact10.c) · [Python interface](exact10.py) · [Benchmarks](stage10-bench.py)
 
 At side 256 with 4,096-bit integers, the grouped kernel ran 1.31–1.33× as fast as a matched native direct loop when prepared and 1.22–1.23× including setup and release. Direct was faster for short integers. These are local Windows x64 results. Existing defaults are unchanged.
