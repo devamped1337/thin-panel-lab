@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 19 · Dense 22-bit Toom](STAGE19.md)** · [Selector](select19.py) · [Native code](exact19.c) · [Tests](stage19-test.py)
+
+On three dense random shapes the opt-in path beat the Stage 18 default in 21 of 24 batches and Stage 18 Toom in 15. At side 320 the two Toom implementations split the wins. The report includes a separate aligned-digit stress test and both sets of raw timings.
+
 **[Stage 18 · Intermediate widths and three-way splitting](STAGE18.md)** · [Selector](select18.py) · [Native code](exact18.c) · [Tests](stage18-test.py)
 
 The new compact routes won 28 of 36 matched batches against Stage 17 and 33 against native FLINT on six changed shapes. Dense Toom-3 stays experimental after uneven repeat timings and a loss at side 320. Earlier selectors are unchanged.
