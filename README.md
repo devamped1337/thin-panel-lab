@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 9 · Repeated vertex labels](STAGE9.md)** · [Counting argument and simple-graph limit](STAGE9-MATH.md) · [Exact implementation](multiset_groups.py) · [Checks](stage9-check.py)
+
+The first strict win below 5n²/4 products moves from side 2,014 to 1,592. The permanent crossing moves from 2,183 to 1,742. This saves 0.86% of Stage 8 products at side 1,592. Prepared Python timings at that side were slower. The fast defaults stay unchanged.
+
 **[Stage 8 · Six-entry groups and larger subsets](STAGE8.md)** · [Mathematical argument](STAGE8-MATH.md) · [Exact edge code](edge_groups.py) · [Larger subsets](subset_groups.py) · [Replay](stage8-check.py)
 
 Grouping disjoint edge labels lowers the leading two-column product coefficient from 5/4 to 7/6. At side 2016 the schedule uses 5,078,640 bilinear products. Prepared FP64 lost all 32 comparisons against Stage 7. The large integer repeats beat direct but did not establish a gain over Stage 7. The fast direct defaults remain unchanged.
