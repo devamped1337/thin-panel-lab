@@ -49,6 +49,30 @@ Times are separate medians in milliseconds. Ratios are medians of eight paired c
 * [Solomonik and Bläser](https://arxiv.org/abs/2610.26563) are relevant to aggregation. The repeated-label schedule, its correction identity and finite thresholds merit a separate comparison with existing tensor decompositions. This focused search establishes no priority or global lower bound.
 * A reproducible systems note on two-column reuse, signed conversion, exactness conditions and the width-distribution failure is defensible. A broad performance paper needs additional CPUs, tuned native parallel controls, cold costs, peak memory and more independent matrices. The measured wins came from the digit paths, independently of the multiset schedule.
 
+## Independent check of intermediate results
+
+The [Linux probe](stage14-dot.py) compiles the original Stage 10–13 C kernels from [8d436f9](https://github.com/devamped1337/thin-panel-lab/tree/8d436f90a0fffe456b0296a0a272412314766e5a) with GCC, removing the Windows export annotation and retaining signed wrapping for Stage 10. It substitutes temporary shared objects and a serial [checked CBLAS call](stage14-dot.c) for the Windows loaders. The shim reconstructs each update from the incoming output and both digit arrays using signed 128-bit arithmetic, checks sequential partial sums, then compares every returned coefficient exactly. Python independently checks the final signed integers, including recombination and packing.
+
+Two identical runs each matched **6,122,028 updated BLAS entries and 4,870 final integer outputs**. No address or undefined-behaviour sanitizer diagnostics appeared. These are correlated checks of the same cases. Leak detection was off. The system BLAS itself was uninstrumented. This is a correctness check on a second toolchain, with no Windows performance, concurrency or general ABI claim.
+
+| Depth | Boundary case (side, signed bytes) | Peak absolute returned coefficient | Fraction of 2⁵³ |
+|---:|---:|---:|---:|
+| 0 | 1, 383 | 8,936,830,510,563,328 | 99.219% |
+| 1 | 2, 367 | 8,866,459,669,233,788 | 98.437% |
+| 2 | 1, 367 | 8,866,459,635,679,360 | 98.437% |
+
+**Why the 577 equality cases have strict slack.** At depth one a difference of two balanced digits has magnitude at most B−1. At depth two the largest expression is a difference of two such differences, bounded by 2(B−1). All other leaves satisfy these respective bounds too. Both improve strictly on the layout estimates B and 2B.
+
+At depth zero, t = k. To reach nt(B/2)² in absolute term sum, a coefficient must use every one of the t digit positions for every inner index, with every factor of magnitude B/2. The balanced interval permits only −B/2 at that magnitude. A single input with all those digits would have magnitude at least (B/2)B^(k−1) = 2^(kr−1), outside the signed w-byte domain since kr > 8w. Thus valid inputs cannot saturate 2⁵³ in these classical leaf sums. This argument does not license a larger radix without a new bound.
+
+To repeat from the repository root, run `python3.12 -B stage14-dot.py` under stock x86-64 Linux CPython 3.12 with GCC, libasan, libubsan and LP64 libblas.so.3. The check used CPython 3.12.16, GCC 14.2.0 and Debian reference BLAS 3.12.1. In addition to the boundary cases it covers signed extremes, small and maximum byte widths, odd dimensions and direct versus grouped Stage 10 on both sides of the radix switch.
+
+## Robustness and prior art
+
+Treat each matrix as the independent unit. The medians of the four P/D ratios on **each** seed were 1.844 and 1.906 at 200 full, 1.230 and 1.260 at 256 full, 0.330 and 0.383 at 200 mixed, and 0.053 and 0.059 at 256 mixed. The reversal survives dropping either seed. Two matrices per cell cannot establish a population speedup. The [later Stage 15 comparison](STAGE15.md) uses an adaptive plan and different matrices. Its timings cannot replace the matched Stage 14 controls.
+
+Przemysław Uznański's [explicit two-column example](https://github.com/izulin/thinmatmul/blob/e922bf6c181bb0025560e58036aafc817cf1a327/main.tex#L243-L277) uses paired forward and transpose products with corrections and gives a leading factor of 3/2. More importantly, his [fixed-exponent theorem](https://github.com/izulin/thinmatmul/blob/e922bf6c181bb0025560e58036aafc817cf1a327/main.tex#L147-L154) implies an asymptotic upper bound of (1+o(1))n² products over fields for two columns by padding to a panel with any fixed positive exponent below 1/2. Consequently Stage 9's 7/6 is **not** an asymptotic improvement over that theorem. Its potential interest is the explicit finite count with corrections and its ordered ring construction. Neither the theorem's hidden constants nor the two-column example settles the earliest possible finite crossing.
+
 ## Reproduce
 
 Use the [Stage 13 environment](STAGE13.md) and build Stage 10 as well. The replay alone needs only Python and the tracked files. Sample timings are from one Windows x64 Intel family 6 model 142 system, CPython 3.12.10, sequential oneMKL, GMP 6.3.0 and FLINT 3.6.0. Clocks and affinity were uncontrolled. Use fresh paths for new measurements.
