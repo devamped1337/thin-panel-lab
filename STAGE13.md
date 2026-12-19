@@ -2,7 +2,9 @@
 
 [Native adapter](exact13.c) · [Wrapper](exact13.py) · [Selector](select13.py) · [Training](stage13-train.json) · [Holdout](stage13-hold.json) · [FLINT audit](stage13-audit.json) · [Live calls](stage13-live.json)
 
-**Decision.** The largest consistent gain is in constructing a compact integer plan. The median ratio of Stage 12 to Stage 13 setup time was 5.97× across 14 holdout cases at one split and four workers. The new setup won 12 of 14 and lost twice at side 48. The measured apply kernels are unchanged. Existing defaults remain in place.
+**Decision.** The largest consistent gain is in constructing a compact integer plan. The median ratio of Stage 12 to Stage 13 setup time was 5.69× across 14 holdout cases at one split and four workers. The new setup won 12 of 14 and lost twice at side 48. The measured apply kernels are unchanged. Existing defaults remain in place.
+
+The [Stage 14 replay](STAGE14.md) corrected the setup median and two three-use rows below. Original timing files are unchanged.
 
 ## FLINT with both operands ready
 
@@ -31,12 +33,12 @@ The lone loss was the first single-worker call at side 200. FLINT's requested th
 | 96 | 1024 | 139216 | D24 | D14 | 9.78 | 3.69 | 2.66 | 0.81 |
 | 200 | 1024 | 139424 | D14 | D14 | 72.83 | 12.01 | 4.78 | 4.52 |
 | 320 | 1024 | 139664 | D14 | D14 | 172.31 | 22.88 | 6.27 | 5.32 |
-| 192 | 2048 | 140432 | D24 | D14 | 87.81 | 15.91 | 3.10 | 2.97 |
+| 192 | 2048 | 140432 | D24 | D24 | 87.81 | 15.91 | 3.10 | 3.06 |
 | 200 | 4096 | 142496 | D24 | D14 | 170.76 | 27.01 | 3.41 | 3.50 |
 | 256 | 4096 | 142608 | D24 | D14 | 251.42 | 41.36 | 3.25 | 3.18 |
 | 256 | 4096 | 142609 | D24 | D14 | 241.60 | 37.39 | 3.51 | 3.44 |
 | 200 | 4096 | 142497 | D24 | D14 | 208.01 | 31.67 | 2.79 | 2.79 |
-| 192 | 2048 | 140433 | D24 | D14 | 65.15 | 14.77 | 2.74 | 3.08 |
+| 192 | 2048 | 140433 | D24 | D24 | 65.15 | 14.77 | 2.74 | 3.08 |
 | 320 | 1024 | 139665 | D14 | D14 | 127.17 | 21.67 | 4.35 | 4.20 |
 | 200 | 1024 | 139425 | D14 | D14 | 40.26 | 7.92 | 4.87 | 4.35 |
 | 96 | 1024 | 139217 | D24 | D14 | 8.50 | 2.89 | 2.31 | 2.73 |

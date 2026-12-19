@@ -1,8 +1,12 @@
 # Thin panel lab
 
+**[Stage 14 · Adversarial review and corrections](STAGE14.md)** · [Offline replay](stage14-replay.py) · [Bounds and exactness](stage14-check.py) · [Parallel controls](stage14-race.py)
+
+On two full-width workloads, the warm one-split plan beat explicitly row-parallel FLINT in 16/16 trials. With the same side and maximum width but mostly 32-bit entries it lost 16/16. The frozen selector cannot distinguish those inputs. Defaults remain unchanged.
+
 **[Stage 13 · Faster setup, FLINT and automatic selection](STAGE13.md)** · [Selector](select13.py) · [Adapter](exact13.c) · [FLINT audit](stage13-audit.py)
 
-On the tested Windows CPython 3.12 system, direct digit conversion reduced median setup time by about 83% across the holdout cases. With FLINT's operands already converted, the one-split plan won 15 of 16 paired tests. Cold startup and small inputs can erase the advantage. All new paths are opt-in.
+On the tested Windows CPython 3.12 system, direct digit conversion gave a median paired setup-time reduction of 82.4% across the holdout cases. With FLINT's operands already converted, the one-split plan won 15 of 16 paired tests. Cold startup and small inputs can erase the advantage. All new paths are opt-in.
 
 **[Stage 12 · Compact plans and matched GMP comparisons](STAGE12.md)** · [Native code](exact12.c) · [Wrapper](exact12.py) · [Audit](stage12-audit.py)
 
