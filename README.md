@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 10 · Native exact integer multiplication](STAGE10.md)** · [C kernels](exact10.c) · [Python interface](exact10.py) · [Benchmarks](stage10-bench.py)
+
+At side 256 with 4,096-bit integers, the grouped kernel ran 1.31–1.33× as fast as a matched native direct loop when prepared and 1.22–1.23× including setup and release. Direct was faster for short integers. These are local Windows x64 results. Existing defaults are unchanged.
+
 **[Stage 9 · Repeated vertex labels](STAGE9.md)** · [Counting argument and simple-graph limit](STAGE9-MATH.md) · [Exact implementation](multiset_groups.py) · [Checks](stage9-check.py)
 
 The first strict win below 5n²/4 products moves from side 2,014 to 1,592. The permanent crossing moves from 2,183 to 1,742. This saves 0.86% of Stage 8 products at side 1,592. Prepared Python timings at that side were slower. The fast defaults stay unchanged.
