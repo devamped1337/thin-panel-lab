@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 20 · Value-aware dispatch](STAGE20.md)** · [Selector](select20.py) · [Tests](stage20-test.py) · [Benchmark](stage20-bench.py)
+
+The opt-in plan removes shared offsets and powers of two from dense vector pairs when the residuals fit the compact route. It won 16 of 16 structured batches against Stage 19. Random input was effectively tied and the wide stress control lost on the paired median.
+
 **[Stage 19 · Dense 22-bit Toom](STAGE19.md)** · [Selector](select19.py) · [Native code](exact19.c) · [Tests](stage19-test.py)
 
 On three dense random shapes the opt-in path beat the Stage 18 default in 21 of 24 batches and Stage 18 Toom in 15. At side 320 the two Toom implementations split the wins. The report includes a separate aligned-digit stress test and both sets of raw timings.
