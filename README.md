@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 23 · Final comparison](STAGE23.md)** · [Selector](select23.py) · [Native code](exact23.c) · [Tests](stage23-test.py) · [Benchmark](stage23-bench.py)
+
+Keep Stage 22 for short dense batches. Seven-way beat it in 8/32 three-call batches and eight-way in 0/32. With twelve calls on each of four fresh 320 × 320 matrices at 4096 bits, both deeper splits won all four, including setup. Eight-way had a median paired speedup of 1.091× there. These are opt-in experiments on one host. Defaults are unchanged.
+
 **[Stage 22 · Smaller six-way matrix cache](STAGE22.md)** · [Selector](select22.py) · [Kernel](exact22.c) · [Tests](stage22-test.py) · [Benchmark](stage22-bench.py)
 
 The opt-in packed cache reduced matrix storage by 26.5–27.0% across four dense shapes. It beat Stage 21 in 31 of 32 three-call batches and 53 of 64 repeat comparisons. Separate process samples include peak working sets at sides 256 and 512.
