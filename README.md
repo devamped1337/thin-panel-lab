@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 22 · Smaller six-way matrix cache](STAGE22.md)** · [Selector](select22.py) · [Kernel](exact22.c) · [Tests](stage22-test.py) · [Benchmark](stage22-bench.py)
+
+The opt-in packed cache reduced matrix storage by 26.5–27.0% across four dense shapes. It beat Stage 21 in 31 of 32 three-call batches and 53 of 64 repeat comparisons. Separate process samples include peak working sets at sides 256 and 512.
+
 **[Stage 21 · Six-way Toom on random dense panels](STAGE21.md)** · [Selector](select21.py) · [Kernel](exact21.c) · [Tests](stage21-test.py) · [Benchmark](stage21-bench.py)
 
 The opt-in path won 26 of 32 three-call batches and all 64 repeat calls against Stage 20. Its larger matrix cache costs time to prepare. Single-use plans retain Stage 20.

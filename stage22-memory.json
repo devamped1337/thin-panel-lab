@@ -1,0 +1,70 @@
+[
+ {
+  "stage": 21,
+  "n": 256,
+  "seed": 222256,
+  "before": {
+   "resident": 63070208,
+   "peak": 63070208,
+   "private": 54132736
+  },
+  "after": {
+   "resident": 158580736,
+   "peak": 159981568,
+   "private": 59682816
+  },
+  "cache": 89391104,
+  "route": "T6x23-4"
+ },
+ {
+  "stage": 22,
+  "n": 256,
+  "seed": 222256,
+  "before": {
+   "resident": 63533056,
+   "peak": 63533056,
+   "private": 54767616
+  },
+  "after": {
+   "resident": 135360512,
+   "peak": 136761344,
+   "private": 60387328
+  },
+  "cache": 65667072,
+  "route": "P6x23-4"
+ },
+ {
+  "stage": 22,
+  "n": 512,
+  "seed": 222512,
+  "before": {
+   "resident": 181813248,
+   "peak": 181813248,
+   "private": 176701440
+  },
+  "after": {
+   "resident": 458162176,
+   "peak": 463106048,
+   "private": 188755968
+  },
+  "cache": 262668288,
+  "route": "P6x23-4"
+ },
+ {
+  "stage": 21,
+  "n": 512,
+  "seed": 222512,
+  "before": {
+   "resident": 182595584,
+   "peak": 182595584,
+   "private": 177491968
+  },
+  "after": {
+   "resident": 553795584,
+   "peak": 558739456,
+   "private": 189747200
+  },
+  "cache": 357564416,
+  "route": "T6x23-4"
+ }
+]
