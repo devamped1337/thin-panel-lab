@@ -1,8 +1,125 @@
 # Thin panel lab
 
+**[Stage 23 · Final comparison](STAGE23.md)** · [Selector](select23.py) · [Native code](exact23.c) · [Tests](stage23-test.py) · [Benchmark](stage23-bench.py)
+
+Keep Stage 22 for short dense batches. Seven-way beat it in 8/32 three-call batches and eight-way in 0/32. With twelve calls on each of four fresh 320 × 320 matrices at 4096 bits, both deeper splits won all four, including setup. Eight-way had a median paired speedup of 1.091× there. These are opt-in experiments on one host. Defaults are unchanged.
+
+**[Stage 22 · Smaller six-way matrix cache](STAGE22.md)** · [Selector](select22.py) · [Kernel](exact22.c) · [Tests](stage22-test.py) · [Benchmark](stage22-bench.py)
+
+The opt-in packed cache reduced matrix storage by 26.5–27.0% across four dense shapes. It beat Stage 21 in 31 of 32 three-call batches and 53 of 64 repeat comparisons. Separate process samples include peak working sets at sides 256 and 512.
+
+**[Stage 21 · Six-way Toom on random dense panels](STAGE21.md)** · [Selector](select21.py) · [Kernel](exact21.c) · [Tests](stage21-test.py) · [Benchmark](stage21-bench.py)
+
+The opt-in path won 26 of 32 three-call batches and all 64 repeat calls against Stage 20. Its larger matrix cache costs time to prepare. Single-use plans retain Stage 20.
+
+**[Stage 20 · Value-aware dispatch](STAGE20.md)** · [Selector](select20.py) · [Tests](stage20-test.py) · [Benchmark](stage20-bench.py)
+
+The opt-in plan removes shared offsets and powers of two from dense vector pairs when the residuals fit the compact route. It won 16 of 16 structured batches against Stage 19. Random input was effectively tied and the wide stress control lost on the paired median.
+
+**[Stage 19 · Dense 22-bit Toom](STAGE19.md)** · [Selector](select19.py) · [Native code](exact19.c) · [Tests](stage19-test.py)
+
+On three dense random shapes the opt-in path beat the Stage 18 default in 21 of 24 batches and Stage 18 Toom in 15. At side 320 the two Toom implementations split the wins. The report includes a separate aligned-digit stress test and both sets of raw timings.
+
+**[Stage 18 · Intermediate widths and three-way splitting](STAGE18.md)** · [Selector](select18.py) · [Native code](exact18.c) · [Tests](stage18-test.py)
+
+The new compact routes won 28 of 36 matched batches against Stage 17 and 33 against native FLINT on six changed shapes. Dense Toom-3 stays experimental after uneven repeat timings and a loss at side 320. Earlier selectors are unchanged.
+
+**[Stage 17 · Mixed-width products and native FLINT](STAGE17.md)** · [Selector](select17.py) · [Native code](exact17.c) · [Benchmark](stage17-bench.py)
+
+The opt-in split loop won all 12 mixed/mixed batches against Stage 16 and eight of 12 against four in-process FLINT row blocks. Large dense inputs keep the previous calculation after a measured regression. The report includes the losses and fresh retest.
+
+**[Stage 16 · Wider digits and compact limb products](STAGE16.md)** · [Selector](select16.py) · [Native code](exact16.c) · [Tests](stage16-test.py)
+
+The new opt-in path won all 12 full-width three-call batches versus both earlier selectors and 29 of 36 overall versus Stage 15. It won all eight warm 4,096-bit mixed calls against four-process FLINT. Communication costs matter, and an isolated 10-second pilot startup delay remains unexplained.
+
+**[Stage 15 · Width-aware exact integer plans](STAGE15.md)** · [Selector](select15.py) · [Native kernel](exact15.c) · [Checks](stage15-test.py)
+
+The opt-in adaptive plan won 16/16 mixed or intermediate three-call batches against Stage 13 and lost 4/4 full-width batches. Against four-process FLINT on warm mixed calls it won 8/8 at 1,024 bits and split 4/8 at 4,096 bits. Keep the existing path for known full-width inputs.
+
+**[Stage 14 · Adversarial review and corrections](STAGE14.md)** · [Offline replay](stage14-replay.py) · [Bounds and exactness](stage14-check.py) · [Parallel controls](stage14-race.py)
+
+On two full-width workloads, the warm one-split plan beat explicitly row-parallel FLINT in 16/16 trials. With the same side and maximum width but mostly 32-bit entries it lost 16/16. The frozen selector cannot distinguish those inputs. Defaults remain unchanged.
+
+**[Stage 13 · Faster setup, FLINT and automatic selection](STAGE13.md)** · [Selector](select13.py) · [Adapter](exact13.c) · [FLINT audit](stage13-audit.py)
+
+On the tested Windows CPython 3.12 system, direct digit conversion gave a median paired setup-time reduction of 82.4% across the holdout cases. With FLINT's operands already converted, the one-split plan won 15 of 16 paired tests. Cold startup and small inputs can erase the advantage. All new paths are opt-in.
+
+**[Stage 12 · Compact plans and matched GMP comparisons](STAGE12.md)** · [Native code](exact12.c) · [Wrapper](exact12.py) · [Audit](stage12-audit.py)
+
+A compact one-split plan retains one third of the previous matrix digit storage. Reused plans beat the tested GMP loop in 36/36 matched follow-up calls. A separate four-worker audit at side 256 and 4,096 bits found setup frequently reversed the result. The new paths remain opt-in.
+
+**[Stage 11 · Exact integers via digit slices](STAGE11.md)** · [Native routines](exact11.c) · [Python plans](exact11.py) · [Reuse checks](stage11-repeat.py)
+
+On this Windows x64 host, sequential oneMKL with balanced digits and one Karatsuba split beat a direct OpenSSL BIGNUM loop in 11 of 12 follow-up comparisons with prepared matrices. Median speedups ranged from 2.20× to 3.42× across the three cases. This separate integer path uses more memory. Existing defaults are unchanged.
+
+**[Stage 10 · Native exact integer multiplication](STAGE10.md)** · [C kernels](exact10.c) · [Python interface](exact10.py) · [Benchmarks](stage10-bench.py)
+
+At side 256 with 4,096-bit integers, the grouped kernel ran 1.31–1.33× as fast as a matched native direct loop when prepared and 1.22–1.23× including setup and release. Direct was faster for short integers. These are local Windows x64 results. Existing defaults are unchanged.
+
+**[Stage 9 · Repeated vertex labels](STAGE9.md)** · [Counting argument and simple-graph limit](STAGE9-MATH.md) · [Exact implementation](multiset_groups.py) · [Checks](stage9-check.py)
+
+The first strict win below 5n²/4 products moves from side 2,014 to 1,592. The permanent crossing moves from 2,183 to 1,742. This saves 0.86% of Stage 8 products at side 1,592. Prepared Python timings at that side were slower. The fast defaults stay unchanged.
+
+**[Stage 8 · Six-entry groups and larger subsets](STAGE8.md)** · [Mathematical argument](STAGE8-MATH.md) · [Exact edge code](edge_groups.py) · [Larger subsets](subset_groups.py) · [Replay](stage8-check.py)
+
+Grouping disjoint edge labels lowers the leading two-column product coefficient from 5/4 to 7/6. At side 2016 the schedule uses 5,078,640 bilinear products. Prepared FP64 lost all 32 comparisons against Stage 7. The large integer repeats beat direct but did not establish a gain over Stage 7. The fast direct defaults remain unchanged.
+
+**[Stage 7 · Combining correction products](STAGE7.md)** · [Restricted bound](STAGE7-BOUND.md) · [Exact implementation](aligned_four.py) · [Replay](stage7-check.py)
+
+At side 1024 a block-local digit swap cuts correction products from 98,304 to 65,024. The new count is tight for merging identical correction addresses with the same four masks. Results on one i5-8350U favour direct FP64 kernels. At 256 rows with 4096-bit Python integers, Stage 7 won 7 of 8 full timings against the older pair method, with a 2.7% median throughput gain over two seeds.
+
+**[Stage 6 · Tiled four-layout multiplication](STAGE6.md)** · [FP64 code](Four6.cs) · [Exact arithmetic](tiled_four.py) · [Replay](stage6-check.py)
+
+Against Stage 5 on one i5-8350U, median prepared FP64 throughput improved 2.27× for two columns and 2.24× for eight. Rebuilding and applying improved 5.45× and 5.09×. Direct kernels still won all 28 final comparisons. The four-layout path remains experimental.
+
+**[Stage 5 · Four layouts for two columns](STAGE5.md)** · [Exact reference](four_layouts.py) · [Coefficient checks](stage5-proof.py) · [Replay benchmarks](stage5-check.py)
+
+At side 1024 the four-layout formula saves 32.8125% of direct scalar products. Extra additions and layout traffic cost more than the savings on this laptop. Prepared FP64 lost all 28 size/width/seed comparisons against direct. With 4096-bit integers at side 256, the full calculation beat direct in six of six rounds but the older pair formula had the best median time. The direct FP32 and FP64 defaults are unchanged.
+
+**[Stage 4 FP32 kernels and build guide](STAGE4.md)** · [Scores](stage4-scores.csv) · [Checked C# interface](FloatPanel.cs)
+
+On one i5-8350U the 32-column FP32 kernel beat the faster of Intel SGEMM and its prepared JIT on all 24 combined size scores, with a 6.25% median throughput gain. Across five widths the median was −0.15% against Intel and 1.92× the throughput of our previous FP64 code. A separate 14-row variant improved the narrow kernels by about 2.5% over direct. Run `node stage4-check.cjs` for the main replay.
+
+**[Stage 3 CPU tuning and local builds](STAGE3.md)** · [Held-out scores](stage3-scores.csv) · [Profile](stage3-profile.json) · [Checked C# wrapper](CpuPanel.cs)
+
+On one i5-8350U the tuner changed 32 of 120 held-out shapes. At 32 columns it beat the previous kernel on 23/24 sizes with a median 10.25% throughput gain. The large four-column choice lost 7/8. The remaining 88 shapes kept the prior code, leaving the overall median change at zero. Build a local CPU profile with `python -B stage3.py tune` after fetching Zig. Recheck the archived results with `node stage3-check.cjs`.
+
+**[Stage 2 on four panel widths](STAGE2.md)** · [Chart](stage2-grid.svg) · [All scores](stage2-scores.csv) · [Checked C# interface](NativePanel.cs)
+
+On one i5-8350U the 16-column kernel won 200/200 fixed-input dimension scores against Intel’s single-threaded oneMKL JIT at a median 15.04% throughput gain. It won both layouts at 193 sizes. At 32 columns it won 195/200 at 7.91%. Four and twelve columns showed smaller gains. The report includes rotating inputs, identical-code controls, all losses and instructions to reproduce the runs.
+
+**[Stage 1 on 200 unseen dimensions](STAGE1.md)** · [All scores](stage1-scores.csv) · [Test plan](STAGE1-PLAN.md)
+
+On one i5-8350U the six-row U4 design beat Intel’s prepared oneMKL JIT at 179/200 new sizes, with a median 1.0276× speedup across two layouts. It won both layouts at 142 sizes. The separate rotating trial gave 32/36. All runs used one thread, FP64 and eight columns. Run `node stage1-check.cjs` to recompute the results.
+
+**[Native AVX2 kernel vs Intel’s prepared JIT](NATIVE.md)**
+
+For an eight-column double-precision product on one Core i5-8350U, the native U4 loop won 53/56 paired cases at a median 1.0254× speedup over the single-threaded Intel oneMKL JIT. Identical code on both sides split 28–28. [Check all 26,880 timings](native-check.cjs) with `node native-check.cjs`. The Windows build, correctness tests, earlier noisier trials and three losses are in the report.
+
+**[Six-row kernels and held-out Intel trials](TUNED.md)**
+
+The generated loop beat Direct8 in 84/84 cases, Intel DGEMM in 81/84 and Intel’s prepared JIT in 29/84. Intel JIT retained a median 1.038× speedup. For a compact implementation use [SixRows.cs](SixRows.cs) with [Direct8.cs](Direct8.cs). That pair beat Direct8 alone in 56/56 separate cases on the same laptop.
+
+**[Intel oneMKL comparison](MKL.md)**
+
+On one i5-8350U, Direct8 beat ordinary oneMKL DGEMM in 52 of 84 cases. Intel’s generated kernel beat Direct8 in 83 of 84 after setup, at a median 1.24× speedup. A separate experiment measures creation and disposal across batches of up to 128 panels.
+
+**[Native OpenBLAS comparison](BLAS.md)**
+
+On one i5-8350U, Direct8 beat two single-threaded OpenBLAS builds in all 144 cases where each call processed eight columns. The median speedup against the faster build was 1.85×. Combining eight panels into a single 64-column product changed the result. OpenBLAS won 22 of 32 cases even with both copies timed.
+
+**[Standalone eight-column kernel](Direct8.cs) · [Example and benchmark results](SPLIT.md)**
+
+The unrolled direct loop beat Direct4 in 88 of 90 cases on one i5-8350U, with a median speedup of 1.31×. With eight panels available together, a cached seven-product split tied the unrolled loop on wins. Including matrix preparation reduced its wins to 3 of 30.
+
+Earlier experiments cover [tiling and reuse](TILES.md) and [two-row updates and accuracy](REGISTERS.md).
+
+**Follow-up · [AVX2 layout and stride study](LAYOUT.md)** — A four-row direct kernel improved on the original in 27 of 28 cases. Packing opposite entries sped up the paired algorithm, but direct still won. The tables below preserve the original experiment.
+
+
 How much is a multiplication worth? A finite-size study of multiplying a dense square matrix by a narrow panel. AI-assisted experimental code, 18 December 2026.
 
-**Short answer.** On one Intel Core i5-8350U, paying for extra additions to save products helped with large exact integers. Direct floating-point multiplication won every AVX2 test. These are results for the implementations here. There is no claim of a new record, a speedup over BLAS, or a result for GPU inference.
+**Short answer.** On one Intel Core i5-8350U, paying for extra additions to save products helped with large exact integers. Direct floating-point multiplication won every original AVX2 test. These are results for the implementations here. There is no claim of a new record, a speedup over BLAS, or a result for GPU inference.
 
 ## What changed
 
