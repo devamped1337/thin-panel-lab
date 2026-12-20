@@ -1,5 +1,9 @@
 # Thin panel lab
 
+**[Stage 21 · Six-way Toom on random dense panels](STAGE21.md)** · [Selector](select21.py) · [Kernel](exact21.c) · [Tests](stage21-test.py) · [Benchmark](stage21-bench.py)
+
+The opt-in path won 26 of 32 three-call batches and all 64 repeat calls against Stage 20. Its larger matrix cache costs time to prepare. Single-use plans retain Stage 20.
+
 **[Stage 20 · Value-aware dispatch](STAGE20.md)** · [Selector](select20.py) · [Tests](stage20-test.py) · [Benchmark](stage20-bench.py)
 
 The opt-in plan removes shared offsets and powers of two from dense vector pairs when the residuals fit the compact route. It won 16 of 16 structured batches against Stage 19. Random input was effectively tied and the wide stress control lost on the paired median.
